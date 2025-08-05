@@ -1,0 +1,130 @@
+import 'package:flutter/material.dart';
+
+void main() => runApp(FarmersMarketsApp());
+
+class FarmersMarketsApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'American Farmers Markets Catalog',
+      theme: ThemeData(
+        primarySwatch: Colors.green,
+      ),
+      home: MarketsListScreen(),
+    );
+  }
+}
+
+class Market {
+  final String name;
+  final String city;
+  final String state;
+  final String address;
+  final String hours;
+  final String description;
+
+  Market({
+    required this.name,
+    required this.city,
+    required this.state,
+    required this.address,
+    required this.hours,
+    required this.description,
+  });
+}
+
+class MarketsListScreen extends StatelessWidget {
+  final List<Market> markets = [
+    Market(
+      name: 'Union Square Greenmarket',
+      city: 'New York',
+      state: 'NY',
+      address: 'E 17th St & Union Square W, New York, NY 10003',
+      hours: 'Monday - Wednesday, Friday - Sunday: 8am - 6pm',
+      description:
+          'A vibrant farmers market in the heart of Manhattan offering fresh produce, baked goods, and artisanal products.',
+    ),
+    Market(
+      name: 'Ferry Plaza Farmers Market',
+      city: 'San Francisco',
+      state: 'CA',
+      address: 'Ferry Building Marketplace, San Francisco, CA 94111',
+      hours: 'Tuesday, Thursday, Saturday: 8am - 2pm',
+      description:
+          'Located at the Ferry Building, this market features local farmers and artisans from the Bay Area.',
+    ),
+    Market(
+      name: 'Pike Place Market',
+      city: 'Seattle',
+      state: 'WA',
+      address: '85 Pike St, Seattle, WA 98101',
+      hours: 'Monday - Sunday: 9am - 6pm',
+      description:
+          'One of the oldest continuously operated public farmers\' markets in the US with fresh seafood, produce, and crafts.',
+    ),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Farmers Markets Catalog'),
+      ),
+      body: ListView.builder(
+        itemCount: markets.length,
+        itemBuilder: (context, index) {
+          final market = markets[index];
+          return ListTile(
+            title: Text(market.name),
+            subtitle: Text('${market.city}, ${market.state}'),
+            trailing: Icon(Icons.arrow_forward),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => MarketDetailScreen(market: market),
+                ),
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
+}
+
+class MarketDetailScreen extends StatelessWidget {
+  final Market market;
+
+  const MarketDetailScreen({Key? key, required this.market}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(market.name),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              market.name,
+              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+            ),
+            SizedBox(height: 8),
+            Text('${market.address}'),
+            SizedBox(height: 8),
+            Text('Hours of Operation:\n${market.hours}'),
+            SizedBox(height: 16),
+            Text(
+              market.description,
+              style: TextStyle(fontSize: 16),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
